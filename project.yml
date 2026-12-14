@@ -1,0 +1,48 @@
+name: NotesOn-Device
+options:
+  deploymentTarget:
+    macOS: "14.0"
+packages:
+  NotesOnDevice:
+    path: .
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+targets:
+  NotesOn-Device:
+    type: application
+    platform: macOS
+    sources:
+      - App/NotesOnDeviceApp.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.bbcares1.noteson-device
+        INFOPLIST_FILE: App/Info.plist
+        CODE_SIGN_ENTITLEMENTS: App/NotesOn-Device.entitlements
+        ENABLE_APP_SANDBOX: "YES"
+        ENABLE_HARDENED_RUNTIME: "YES"
+    dependencies:
+      - package: NotesOnDevice
+        product: NotesOnApp
+  NotesOnCoreTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - Tests/NotesOnCoreTests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.bbcares1.noteson-device.tests
+        GENERATE_INFOPLIST_FILE: "YES"
+        ENABLE_TESTING_SEARCH_PATHS: "YES"
+    dependencies:
+      - package: NotesOnDevice
+        product: NotesOnCore
+schemes:
+  NotesOn-Device:
+    build:
+      targets:
+        NotesOn-Device: all
+        NotesOnCoreTests: [test]
+    test:
+      targets:
+        - NotesOnCoreTests

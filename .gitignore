@@ -1,0 +1,19 @@
+.build/
+.swiftpm/
+DerivedData/
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+*.xcuserstate
+.DS_Store
+
+# Local models and recordings
+Models/
+*.mlmodel
+*.mlmodelc/
+*.mlpackage/
+*.safetensors
+*.bin
+*.m4a
+*.m4a.deleting
+*.wav
